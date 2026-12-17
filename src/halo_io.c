@@ -164,7 +164,7 @@ void add_halo(struct halo_stash *h, struct tree_halo d)
 void load_halos(char *filename, struct halo_stash *h, float scale, int dead)
 {
   FILE *input;
-  char buffer[1024];
+  char buffer[4096]; //Lines with many EXTRA_PARAMS can exceed 1024 chars
   struct tree_halo d = {0};
   int64_t n;
   int64_t mmp, flags, phantom;
@@ -208,7 +208,7 @@ void load_halos(char *filename, struct halo_stash *h, float scale, int dead)
   int64_t old_halos = h->num_halos;
   input = check_fopen(filename, "r");
   if (read_ascii) {
-    while (fgets(buffer, 1024, input)) {
+    while (fgets(buffer, sizeof(buffer), input)) {
       if (buffer[0] == '#') continue;
       mmp = flags = 0;
       n = stringparse(buffer, data, (enum parsetype *)types, expected_inputs);

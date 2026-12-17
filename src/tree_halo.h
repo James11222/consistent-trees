@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#define MAX_EXTRA_PARAMS (int64_t)30
+#define MAX_EXTRA_PARAMS (int64_t)40
 
 struct tree_halo {
   int64_t id, descid, mmp_id, tidal_id, pid, upid, orig_id;

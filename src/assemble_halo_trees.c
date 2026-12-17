@@ -450,9 +450,9 @@ int64_t read_halo_from_file(struct merger_halo *halo, FILE *input, int64_t snapn
   if (!strcasecmp(INPUT_FORMAT, "BINARY"))
     return read_binary_halo_from_file(halo, input, snapnum);
 
-  char buffer[1024];
+  char buffer[4096]; //Lines with many EXTRA_PARAMS can exceed 1024 chars
   while (1) {
-    if (!fgets(buffer, 1024, input)) return 0;
+    if (!fgets(buffer, sizeof(buffer), input)) return 0;
     if (buffer[0] != '#') break;
   }
   return read_halo_from_line(halo, buffer, snapnum);

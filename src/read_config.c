@@ -95,7 +95,7 @@ void scan_for_comments(char *buffer) {
 }
 
 void load_config(struct configfile *c, char *filename) {
-  char buffer[1024];
+  char buffer[8192]; //EXTRA_PARAM_DESCRIPTIONS lines can exceed 1024 chars
   FILE *input;
   char *key_start, *key_end;
   char *val_start, *val_end;
@@ -107,7 +107,7 @@ void load_config(struct configfile *c, char *filename) {
     return;
   }
   
-  while (fgets(buffer, 1024, input)) {
+  while (fgets(buffer, sizeof(buffer), input)) {
     val_start = buffer;
     scan_for_comments(buffer);  //Ignore comments;
     key_start = val_start = buffer;

@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 package Universe::Time;
-use Math::Trig;
+#Math::Trig (perl-Math-Complex) is missing on some cluster nodes; only sinh is needed.
+sub sinh { my $ex = exp($_[0]); return ($ex - 1/$ex)*0.5; } #Same formula as Math::Complex
 use base qw(Exporter);
 
 our @EXPORT = qw(scale_to_time scale_to_years exact_time_to_scale);

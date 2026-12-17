@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 package MassConversions;
-use Math::Trig;
+#Math::Trig (perl-Math-Complex) is missing on some cluster nodes; only pi is needed.
+use constant pi => 4*atan2(1, 1); #Same value as Math::Trig::pi
 
 gen_lookups();
 

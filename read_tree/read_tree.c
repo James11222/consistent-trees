@@ -212,7 +212,7 @@ void read_tree(char *filename) {
   FILE *input;
   struct halo h = {0};
   int64_t desc_pid, descid, desc_scale;
-  char buffer[1024];
+  char buffer[4096]; //Tree lines with many extra columns can exceed 1024 chars
 
   SHORT_PARSETYPE;
   #define NUM_INPUTS 36
@@ -243,7 +243,7 @@ void read_tree(char *filename) {
 
   for (n=0; n<NUM_INPUTS; n++) types[n] = stypes[n];
   input = check_fopen(filename, "r");
-  while (fgets(buffer, 1024, input)) {
+  while (fgets(buffer, sizeof(buffer), input)) {
     if (buffer[0] == '#') continue;
     n = stringparse(buffer, data, (enum parsetype *)types, NUM_INPUTS);
     if (n<NUM_INPUTS) continue;
